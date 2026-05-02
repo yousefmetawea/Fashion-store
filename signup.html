@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — NOIR</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-box">
+    <p class="auth-title">NOIR</p>
+    <h1 class="auth-heading">CREATE ACCOUNT</h1>
+    <p class="auth-sub">Join us and explore premium fashion.</p>
+
+    <div id="msg" class="msg"></div>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min 6 characters" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">CREATE ACCOUNT</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="signin.html">Sign In</a>
+    </p>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    if (getCurrentUser()) window.location.href = 'index.html';
+    document.getElementById('signupForm').addEventListener('submit', handleSignup);
+  </script>
+</body>
+</html>

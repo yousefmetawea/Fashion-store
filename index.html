@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — NOIR</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">NOIR</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="order.html">Order</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-auth">
+      <div id="authBtns">
+        <a href="signin.html" class="btn btn-outline">Sign In</a>
+        &nbsp;
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <div id="userInfo" class="hidden" style="display:flex;align-items:center;gap:1rem;">
+        <span style="color:var(--text-muted);font-size:0.85rem;">Hello, <span id="userName" style="color:var(--accent);"></span></span>
+        <button onclick="logout()" class="btn btn-outline">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-label">New Collection 2025</p>
+      <h1 class="hero-title">
+        DRESS<br>YOUR<br><span>STORY</span>
+      </h1>
+      <p class="hero-text">
+        Explore our curated fashion collection — where minimalism meets bold expression. Every piece tells a story.
+      </p>
+      <a href="order.html" class="btn btn-primary">SHOP NOW</a>
+      &nbsp;&nbsp;
+      <a href="#products" class="btn btn-outline">VIEW ALL</a>
+    </div>
+    <div class="hero-img-placeholder"><img src="images/TOJI _ Winter outfit _ casual dress.jfif" alt="Hero Image"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <div class="section-header">
+      <h2 class="section-title">OUR COLLECTION</h2>
+      <p class="section-count">6 PRODUCTS</p>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img-placeholder"><img src="images/download (3).jfif" alt="Classic Black Coat"></div>
+        <div class="product-info">
+          <p class="product-category">Outerwear</p>
+          <p class="product-name">Classic Black Coat</p>
+          <p class="product-price">$189</p>
+        </div>
+        <div class="product-footer">
+          <a href="order.html?product=Classic+Black+Coat&price=189" class="btn btn-primary btn-full">ORDER NOW</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder"><img src="images/download (1).jfif" alt="Silk Evening Dress"></div>
+        <div class="product-info">
+          <p class="product-category">Dresses</p>
+          <p class="product-name">Silk Evening Dress</p>
+          <p class="product-price">$245</p>
+        </div>
+        <div class="product-footer">
+          <a href="order.html?product=Silk+Evening+Dress&price=245" class="btn btn-primary btn-full">ORDER NOW</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder"><img src="images/download (2).jfif" alt="Minimalist White Tee"></div>
+        <div class="product-info">
+          <p class="product-category">Tops</p>
+          <p class="product-name">Minimalist White Tee</p>
+          <p class="product-price">$55</p>
+        </div>
+        <div class="product-footer">
+          <a href="order.html?product=Minimalist+White+Tee&price=55" class="btn btn-primary btn-full">ORDER NOW</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder"><img src="images/Title_ _Effortless Style_ Trendy Outfit Ideas for Every Occasion_  Description_ Discover the perfect.jfif" alt="Tailored Slim Pants"></div>
+        <div class="product-info">
+          <p class="product-category">Bottoms</p>
+          <p class="product-name">Tailored Slim Pants</p>
+          <p class="product-price">$120</p>
+        </div>
+        <div class="product-footer">
+          <a href="order.html?product=Tailored+Slim+Pants&price=120" class="btn btn-primary btn-full">ORDER NOW</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder"><img src="images/Exploring your Outfit _ Casual outfit.jfif" alt="Cashmere Scarf"></div>
+        <div class="product-info">
+          <p class="product-category">Accessories</p>
+          <p class="product-name">Cashmere Scarf</p>
+          <p class="product-price">$75</p>
+        </div>
+        <div class="product-footer">
+          <a href="order.html?product=Cashmere+Scarf&price=75" class="btn btn-primary btn-full">ORDER NOW</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder"><img src="images/Title_ _Effortless Style_ Trendy Outfit Ideas for Every Occasion_  Description_ Discover the perfect.jfif" alt="Leather Tote Bag"></div>
+        <div class="product-info">
+          <p class="product-category">Bags</p>
+          <p class="product-name">Leather Tote Bag</p>
+          <p class="product-price">$210</p>
+        </div>
+        <div class="product-footer">
+          <a href="order.html?product=Leather+Tote+Bag&price=210" class="btn btn-primary btn-full">ORDER NOW</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">NOIR</span>
+    <span>© 2025 NOIR Fashion. All rights reserved.</span>
+    <span>Made with ♥ for College Project</span>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    updateNav();
+  </script>
+</body>
+</html>

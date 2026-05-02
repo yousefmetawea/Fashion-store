@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order — NOIR</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/order.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">NOIR</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="order.html" class="active">Order</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-auth">
+      <div id="authBtns">
+        <a href="signin.html" class="btn btn-outline">Sign In</a>
+        &nbsp;
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <div id="userInfo" class="hidden" style="display:flex;align-items:center;gap:1rem;">
+        <span style="color:var(--text-muted);font-size:0.85rem;">Hello, <span id="userName" style="color:var(--accent);"></span></span>
+        <button onclick="logout()" class="btn btn-outline">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ORDER FORM -->
+  <div class="order-page">
+    <h1 class="page-title">ORDER NOW</h1>
+    <p class="page-sub">Fill in your details and we'll get it to you.</p>
+
+    <div id="msg" class="msg"></div>
+
+    <div class="order-box">
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="product">Product</label>
+          <input type="text" id="product" placeholder="Product name" />
+        </div>
+        <div class="form-group">
+          <label for="size">Size</label>
+          <select id="size">
+            <option value="">Select size</option>
+            <option>XS</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="qty">Quantity</label>
+          <input type="number" id="qty" value="1" min="1" max="10" />
+        </div>
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+1 234 567 890" />
+        </div>
+        <div class="form-group">
+          <label for="address">Delivery Address</label>
+          <textarea id="address" placeholder="Street, City, Country..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">PLACE ORDER</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">NOIR</span>
+    <span>© 2025 NOIR Fashion. All rights reserved.</span>
+    <span>Made with ♥ for College Project</span>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    requireAuth();
+    updateNav();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('product')) {
+      document.getElementById('product').value = params.get('product');
+    }
+
+    const user = getCurrentUser();
+    if (user) {
+      document.getElementById('fullname').value = user.name;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const product = document.getElementById('product').value.trim();
+      const size    = document.getElementById('size').value;
+      const qty     = document.getElementById('qty').value;
+      const name    = document.getElementById('fullname').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const msgEl   = document.getElementById('msg');
+
+      if (!product || !size || !name || !phone || !address) {
+        showMsg(msgEl, 'Please fill in all required fields.', 'error');
+        return;
+      }
+
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      orders.push({ product, size, qty, name, phone, address, date: new Date().toLocaleDateString() });
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+      showMsg(msgEl, "✓ Order placed! We'll contact you soon.", 'success');
+      document.getElementById('orderForm').reset();
+    });
+  </script>
+</body>
+</html>
